@@ -159,9 +159,15 @@ const presentationSteps = [
   },
 ];
 
+function getOperatorInitials(name) {
+  const firstTwoCharacters = name.trim().slice(0, 2).toUpperCase();
+  return firstTwoCharacters || "DO";
+}
+
 function App({ operatorName, onLogout }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const operatorInitials = getOperatorInitials(operatorName);
   const alertDedupeKeys = useRef(
     new Set(initialAlerts.map((alert) => alert.dedupeKey).filter(Boolean)),
   );
@@ -452,7 +458,7 @@ function App({ operatorName, onLogout }) {
               aria-expanded={operatorMenuOpen}
               title="Open operator menu"
             >
-              <div className="avatar">AM</div>
+              <div className="avatar">{operatorInitials}</div>
               <div className="operator-copy">
                 <strong>{operatorName}</strong>
                 <small>Safety operator</small>
@@ -466,7 +472,7 @@ function App({ operatorName, onLogout }) {
                 aria-label="Operator account"
               >
                 <div className="operator-popover-heading">
-                  <div className="avatar">AM</div>
+                  <div className="avatar">{operatorInitials}</div>
                   <div>
                     <strong>{operatorName}</strong>
                     <small>Safety operator</small>
@@ -2296,9 +2302,9 @@ function SettingsPage({
         </Panel>
         <Panel title="Operator profile" subtitle="Current local session">
           <div className="profile-settings">
-            <div className="avatar avatar-large">AM</div>
+            <div className="avatar avatar-large">{operatorInitials}</div>
             <div>
-              <b>Alex Morgan</b>
+              <b>{operatorName}</b>
               <span>Safety operator · Northstar Arena</span>
             </div>
             <span className="profile-active">

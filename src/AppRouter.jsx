@@ -48,20 +48,26 @@ export default function AppRouter() {
 
   async function registerAccount({ name, email, password }) {
     const normalizedEmail = email.trim().toLowerCase();
+    const normalizedName = name.trim();
     if (account?.email === normalizedEmail) {
       return {
         error: "A demo profile for this email already exists. Sign in instead.",
       };
     }
+    if (!normalizedName) {
+      return { error: "Please enter your name." };
+    }
     try {
       const salt = toHex(crypto.getRandomValues(new Uint8Array(16)));
       const passwordHash = await derivePasswordHash(password, salt);
       setAccount({
-        name: name.trim(),
+        name: normalizedName,
         email: normalizedEmail,
         salt,
         passwordHash,
       });
+      setOperator({ name: normalizedName, email: normalizedEmail });
+      navigate("/overview");
       return { success: true };
     } catch {
       return {

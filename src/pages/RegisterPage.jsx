@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   ArrowRight,
-  Check,
   Eye,
   EyeOff,
   LockKeyhole,
@@ -17,7 +16,6 @@ export default function RegisterPage({ navigate, onRegister }) {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handleSubmit(event) {
@@ -34,28 +32,11 @@ export default function RegisterPage({ navigate, onRegister }) {
       setError(result.error);
       return;
     }
-    setSubmitted(true);
   }
 
   return (
     <AuthLayout mode="register" navigate={navigate}>
-      {submitted ? (
-        <div className="auth-success" role="status">
-          <div className="auth-success-icon">
-            <Check size={20} />
-          </div>
-          <div className="auth-form-kicker">DEMO PROFILE READY</div>
-          <h2>Thanks, {name.trim()}.</h2>
-          <p>
-            This demo profile is available in this tab only. Sign in with the
-            same email and password to open the command center.
-          </p>
-          <button className="auth-submit" onClick={() => navigate("/login")}>
-            Go to sign in <ArrowRight size={16} />
-          </button>
-        </div>
-      ) : (
-        <>
+      <>
           <div className="auth-form-heading">
             <div className="auth-form-kicker">NEW OPERATOR PROFILE</div>
             <h2>Create a profile</h2>
@@ -155,8 +136,7 @@ export default function RegisterPage({ navigate, onRegister }) {
             Already have a profile?{" "}
             <button onClick={() => navigate("/login")}>Sign in</button>
           </p>
-        </>
-      )}
+      </>
     </AuthLayout>
   );
 }
