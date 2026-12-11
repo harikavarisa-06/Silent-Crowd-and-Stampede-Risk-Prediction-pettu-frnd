@@ -1,0 +1,43 @@
+.overview-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.overview-page .dashboard-grid-main {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.overview-page .dashboard-grid-secondary {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.overview-page .chart-panel {
+  min-width: 0;
+}
+
+.overview-page .distribution-panel,
+.overview-page .alerts-preview-panel,
+.overview-page .venue-preview-panel {
+  min-width: 0;
+}
+
+@media (max-width: 1240px) {
+  .overview-page .dashboard-grid-secondary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-page .venue-preview-panel {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 680px) {
+  .overview-page .dashboard-grid-main,
+  .overview-page .dashboard-grid-secondary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .overview-page .venue-preview-panel {
+    grid-column: auto;
+  }
+}
