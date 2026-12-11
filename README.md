@@ -1,5 +1,4 @@
-# SENTINEL AI
-
+# CrowdGuard
 SENTINEL AI is a responsive crowd-safety command-center demonstration built with React, Vite, React Router, Recharts, and Lucide React. All people counts, alerts, camera states, venue information, and risk outputs are simulated locally.
 
 ## Requirements
