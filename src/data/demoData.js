@@ -163,6 +163,8 @@ export const cameras = [
     location: "North Entry",
     people: 214,
     online: true,
+    imageUrl:
+      "https://images.pexels.com/photos/167491/pexels-photo-167491.jpeg?auto=compress&cs=tinysrgb&w=900",
     x: "17%",
     y: "22%",
   },
@@ -171,6 +173,8 @@ export const cameras = [
     location: "East Concourse",
     people: 386,
     online: true,
+    imageUrl:
+      "https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg?auto=compress&cs=tinysrgb&w=900",
     x: "79%",
     y: "31%",
   },
@@ -179,6 +183,8 @@ export const cameras = [
     location: "Central Junction",
     people: 428,
     online: true,
+    imageUrl:
+      "https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=900",
     x: "49%",
     y: "48%",
   },
@@ -187,14 +193,19 @@ export const cameras = [
     location: "Main Stage",
     people: 618,
     online: true,
+    imageUrl:
+      "https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=900",
     x: "51%",
     y: "79%",
   },
   {
     id: "CAM-05",
     location: "South Exit",
-    people: 142,
-    online: false,
+    people: 0,
+    online: true,
+    emptyScene: true,
+    imageUrl:
+      "https://images.pexels.com/photos/27348416/pexels-photo-27348416.jpeg?auto=compress&cs=tinysrgb&w=900",
     x: "83%",
     y: "82%",
   },
@@ -203,6 +214,8 @@ export const cameras = [
     location: "West Walkway",
     people: 198,
     online: true,
+    imageUrl:
+      "https://images.pexels.com/photos/2747449/pexels-photo-2747449.jpeg?auto=compress&cs=tinysrgb&w=900",
     x: "17%",
     y: "67%",
   },

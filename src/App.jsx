@@ -1023,6 +1023,37 @@ function MetricCard({
   );
 }
 
+function CrowdIllustration({ people }) {
+  const figureCount = Math.min(14, Math.ceil(people / 70));
+
+  return (
+    <svg
+      className="simulated-crowd-art"
+      viewBox="0 0 320 180"
+      preserveAspectRatio="xMidYMax meet"
+      aria-hidden="true"
+    >
+      {Array.from({ length: figureCount }, (_, index) => {
+        const x = 35 + ((index * 47) % 250);
+        const y = 154 - (index % 3) * 9;
+        const scale = 0.72 + ((index * 13) % 4) * 0.08;
+
+        return (
+          <g
+            key={index}
+            transform={`translate(${x} ${y}) scale(${scale})`}
+            className="simulated-person"
+          >
+            <circle cy="-34" r="7" />
+            <path d="M-10-24 Q0-31 10-24 L14 0 H-14 Z" />
+            <path d="M-9-2 L-12 15 M9-2 L12 15" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 function Monitoring({
   selectedCamera,
   setSelectedCamera,
@@ -1032,10 +1063,11 @@ function Monitoring({
 }) {
   const selected =
     cameras.find((camera) => camera.id === selectedCamera) || cameras[0];
+  const onlineCameraCount = cameras.filter((camera) => camera.online).length;
   return (
     <>
       <PageHeading
-        eyebrow="CAMERA NETWORK · 5 ONLINE"
+        eyebrow={`CAMERA NETWORK · ${onlineCameraCount} ONLINE`}
         title="Live monitoring"
         description="Illustrative camera tiles for interface demonstration. No CCTV feeds are connected."
         actions={
@@ -1064,8 +1096,8 @@ function Monitoring({
         <div>
           <strong>SIMULATED FEEDS</strong>
           <span>
-            Camera panels below are abstract placeholders. They do not represent
-            actual video or surveillance.
+            Static event and empty-venue photos illustrate demo activity only;
+            they are not live camera feeds or surveillance.
           </span>
         </div>
         <span className="feed-time">
@@ -1077,71 +1109,99 @@ function Monitoring({
         <div
           className={`camera-grid ${cameraLayout === "list" ? "camera-list" : ""}`}
         >
-          {cameras.map((camera, index) => (
-            <button
-              key={camera.id}
-              className={`camera-tile ${selectedCamera === camera.id ? "camera-selected" : ""} ${!camera.online ? "camera-offline" : ""}`}
-              onClick={() => setSelectedCamera(camera.id)}
-            >
-              <div className={`camera-art camera-art-${index + 1}`}>
-                <div className="feed-grid-lines" />
-                <div className="feed-schematic">
-                  <span className="schematic-building" />
-                  <span className="schematic-path" />
-                  <span className="schematic-crowd crowd-a" />
-                  <span className="schematic-crowd crowd-b" />
-                  <span className="schematic-crowd crowd-c" />
+          {cameras.map((camera, index) => {
+            const simulatedPeople = Math.round(
+              (camera.people * scenario.people) / 1264,
+            );
+            const crowdDetected = camera.online && simulatedPeople > 0;
+
+            return (
+              <button
+                key={camera.id}
+                className={`camera-tile ${selectedCamera === camera.id ? "camera-selected" : ""} ${!camera.online ? "camera-offline" : ""}`}
+                onClick={() => setSelectedCamera(camera.id)}
+              >
+                  <div className={`camera-art camera-art-${index + 1}`}>
+                    <div className="feed-grid-lines" />
+                    <div className="feed-schematic">
+                      <span className="schematic-building" />
+                      <span className="schematic-path" />
+                    </div>
+                    {camera.online && (
+                      <CrowdIllustration people={simulatedPeople} />
+                    )}
+                    {camera.imageUrl &&
+                      (!camera.online ||
+                        crowdDetected ||
+                        camera.emptyScene) && (
+                        <img
+                          className="camera-feed-image"
+                          src={camera.imageUrl}
+                          alt=""
+                          loading="lazy"
+                          onError={(event) => {
+                            event.currentTarget.style.display = "none";
+                          }}
+                        />
+                      )}
+                    <span className="feed-overlay-label">SIMULATED FEED</span>
+                    <span className="feed-corner top-left" />
+                    <span className="feed-corner top-right" />
+                    <span className="feed-corner bottom-left" />
+                    <span className="feed-corner bottom-right" />
+                    <div className="feed-status">
+                      {crowdDetected ? (
+                        <>
+                          <span className="live-dot" />
+                          CROWD DETECTED · DEMO
+                        </>
+                      ) : camera.online || camera.imageUrl ? (
+                        <>
+                          <span className="live-dot" />
+                          {camera.online
+                            ? "NO CROWD · DEMO"
+                            : "NO CROWD · SAMPLE"}
+                        </>
+                      ) : (
+                        <>
+                          <WifiOff size={12} />
+                          SIGNAL LOST
+                        </>
+                      )}
+                    </div>
+                    {crowdDetected && (
+                      <span className="feed-person-count">
+                        <Users size={12} />
+                        {simulatedPeople}
+                      </span>
+                    )}
                 </div>
-                <span className="feed-overlay-label">SIMULATED FEED</span>
-                <span className="feed-corner top-left" />
-                <span className="feed-corner top-right" />
-                <span className="feed-corner bottom-left" />
-                <span className="feed-corner bottom-right" />
-                <div className="feed-status">
-                  {camera.online ? (
-                    <>
-                      <span className="live-dot" />
-                      LIVE SIMULATION
-                    </>
-                  ) : (
-                    <>
-                      <WifiOff size={12} />
-                      SIGNAL LOST
-                    </>
-                  )}
-                </div>
-                {camera.online && (
-                  <span className="feed-person-count">
-                    <Users size={12} />
-                    {Math.round((camera.people * scenario.people) / 1264)}
-                  </span>
-                )}
-              </div>
-              <div className="camera-meta">
-                <div>
-                  <b>{camera.id}</b>
-                  <span>{camera.location}</span>
-                </div>
-                <span
-                  className={
-                    camera.online ? "camera-online" : "camera-status-offline"
-                  }
-                >
-                  {camera.online ? (
-                    <>
-                      <Wifi size={13} />
-                      Online
-                    </>
-                  ) : (
-                    <>
-                      <WifiOff size={13} />
-                      Offline
-                    </>
-                  )}
-                </span>
-              </div>
-            </button>
-          ))}
+                  <div className="camera-meta">
+                    <div>
+                      <b>{camera.id}</b>
+                      <span>{camera.location}</span>
+                    </div>
+                    <span
+                      className={
+                        camera.online ? "camera-online" : "camera-status-offline"
+                      }
+                    >
+                      {camera.online ? (
+                        <>
+                          <Wifi size={13} />
+                          Online
+                        </>
+                      ) : (
+                        <>
+                          <WifiOff size={13} />
+                          Offline
+                        </>
+                      )}
+                    </span>
+                  </div>
+              </button>
+            );
+          })}
         </div>
         <aside className="panel selected-camera-panel">
           <div className="panel-heading">
